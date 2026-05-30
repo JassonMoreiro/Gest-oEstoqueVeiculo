@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sistema Automotivo</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="topbar">
+		<div>
+			<p class="eyebrow">Gestao de Estoque</p>
+			<h1>Sistema Automotivo</h1>
+		</div>
+		<div class="summary">
+			<span id="totalVeiculos">0</span>
+			<small>veiculos listados</small>
+		</div>
+	</header>
+
+	<main class="layout">
+		<section class="panel form-panel">
+			<div class="section-title">
+				<h2 id="formTitle">Cadastrar veiculo</h2>
+				<button class="ghost-button hidden" id="cancelEditButton" type="button">Cancelar edicao</button>
+			</div>
+
+			<form id="vehicleForm">
+				<input type="hidden" id="vehicleId">
+
+				<div class="form-grid">
+					<label>
+						Modelo
+						<input id="modelo" type="text" placeholder="Civic" required>
+					</label>
+
+					<label>
+						Marca
+						<input id="marca" type="text" placeholder="Honda" required>
+					</label>
+
+					<label>
+						Ano
+						<input id="ano" type="number" min="1900" max="2100" placeholder="2020" required>
+					</label>
+
+					<label>
+						Cor
+						<input id="cor" type="text" placeholder="Preto" required>
+					</label>
+
+					<label>
+						Preco
+						<input id="preco" type="number" min="0" step="0.01" placeholder="95000" required>
+					</label>
+
+					<label>
+						Quilometragem
+						<input id="quilometragem" type="number" min="0" placeholder="30000" required>
+					</label>
+
+					<label>
+						Status
+						<select id="status" required>
+							<option value="Disponivel">Disponivel</option>
+							<option value="Vendido">Vendido</option>
+							<option value="Descontinuado">Descontinuado</option>
+						</select>
+					</label>
+				</div>
+
+				<button class="primary-button" type="submit" id="saveButton">Salvar veiculo</button>
+			</form>
+		</section>
+
+		<section class="panel">
+			<div class="section-title">
+				<h2>Filtros</h2>
+				<button class="ghost-button" id="clearFiltersButton" type="button">Limpar filtros</button>
+			</div>
+
+			<form id="filterForm" class="filter-grid">
+				<label>
+					Marca
+					<input id="filterMarca" type="text" placeholder="Honda">
+				</label>
+
+				<label>
+					Modelo
+					<input id="filterModelo" type="text" placeholder="Civic">
+				</label>
+
+				<label>
+					Ano
+					<input id="filterAno" type="number" min="1900" max="2100" placeholder="2020">
+				</label>
+
+				<label>
+					Status
+					<select id="filterStatus">
+						<option value="">Todos</option>
+						<option value="Disponivel">Disponivel</option>
+						<option value="Vendido">Vendido</option>
+						<option value="Descontinuado">Descontinuado</option>
+					</select>
+				</label>
+
+				<label>
+					Preco minimo
+					<input id="filterPrecoMin" type="number" min="0" step="0.01" placeholder="50000">
+				</label>
+
+				<label>
+					Preco maximo
+					<input id="filterPrecoMax" type="number" min="0" step="0.01" placeholder="100000">
+				</label>
+
+				<button class="secondary-button" type="submit">Filtrar</button>
+			</form>
+		</section>
+
+		<section class="panel table-panel">
+			<div class="section-title">
+				<h2>Veiculos cadastrados</h2>
+				<p id="message" class="message"></p>
+			</div>
+
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Marca</th>
+							<th>Modelo</th>
+							<th>Ano</th>
+							<th>Cor</th>
+							<th>Preco</th>
+							<th>KM</th>
+							<th>Status</th>
+							<th>Acoes</th>
+						</tr>
+					</thead>
+					<tbody id="vehicleTableBody">
+						<tr>
+							<td colspan="9" class="empty-state">Carregando veiculos...</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="script.js"></script>
+</body>
+</html>
